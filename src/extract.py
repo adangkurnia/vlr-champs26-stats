@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 def extract_table(
-    url: str = "https://www.vlr.gg/event/stats/2766/valorant-champions-2026",
+    url: str,
     tag: str = "table",
     class_tag: str = "st-table mod-hide-rnd mod-hide-fkpr mod-hide-fdpr mod-hide-fk mod-hide-fd",
 ) -> pd.DataFrame:

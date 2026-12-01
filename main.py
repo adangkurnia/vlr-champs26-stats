@@ -13,25 +13,28 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 handler = TimedRotatingFileHandler(
-    LOG_FILE, when="midnight", backupCount=30, encoding="utf-8"
+    LOG_FILE, when="midnight", backupCount=3, encoding="utf-8"
 )
 handler.setLevel(logging.INFO)
 handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
 logger.addHandler(handler)
 
-URL = "https://www.vlr.gg/event/stats/2766/valorant-champions-2026"
+URL = "https://www.vlr.gg/event/stats/3134/game-changers-2026-championship-s-o-paulo"
 
 
 def main():
     raw_df = extract_table(url=URL)
     load_to_parquet(
-        raw_df, r"data\raw\raw_data.parquet", compression="gzip", keep_index=False
+        raw_df,
+        r"data\game_changers\raw\raw_data.parquet",
+        compression="gzip",
+        keep_index=False,
     )
-    silver_df = transform_to_dataframe(r"data\raw\raw_data.parquet")
+    silver_df = transform_to_dataframe(r"data\game_changers\raw\raw_data.parquet")
     clean_df = clean_scraped_data(silver_df)
     load_to_parquet(
         clean_df,
-        r"data\clean\clean_data.parquet",
+        r"data\game_changers\clean\clean_data.parquet",
         compression="gzip",
         keep_index=False,
     )

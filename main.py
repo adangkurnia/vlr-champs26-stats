@@ -1,3 +1,4 @@
+import argparse
 import logging
 import sys
 from logging.handlers import TimedRotatingFileHandler
@@ -19,22 +20,39 @@ handler.setLevel(logging.INFO)
 handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
 logger.addHandler(handler)
 
-URL = "https://www.vlr.gg/event/stats/3134/game-changers-2026-championship-s-o-paulo"
+URL = "https://www.vlr.gg/event/stats/2766/valorant-champions-2026"
 
 
 def main():
-    raw_df = extract_table(url=URL)
+    # Create a command-line argument parser.
+    parser = argparse.ArgumentParser()
+    # Require the VLR page URL and output folder name from the command line.
+    parser.add_argument("--url", default=URL, help="VLR event stats URL")
+    parser.add_argument(
+        "--name",
+        default="shanghai_26",
+        help="Name used for output files",
+    )
+    # Parse the supplied options into attributes on args.
+    args = parser.parse_args()
+
+    raw_path = f"data/{args.name}/raw/raw_data.parquet"
+    clean_path = f"data/{args.name}/clean/clean_data.parquet"
+
+    # Scrape data from url and load them to parquet
+    raw_df = extract_table(url=args.url)
     load_to_parquet(
         raw_df,
-        r"data\game_changers\raw\raw_data.parquet",
+        raw_path,
         compression="gzip",
         keep_index=False,
     )
-    silver_df = transform_to_dataframe(r"data\game_changers\raw\raw_data.parquet")
+    # Transform data from scraped data and load them to parquet
+    silver_df = transform_to_dataframe(raw_path)
     clean_df = clean_scraped_data(silver_df)
     load_to_parquet(
         clean_df,
-        r"data\game_changers\clean\clean_data.parquet",
+        clean_path,
         compression="gzip",
         keep_index=False,
     )

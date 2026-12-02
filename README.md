@@ -1,6 +1,6 @@
 # VLR Champions 2026 Stats Web Scraping Project
 
-This project is a lightweight data pipeline for scraping and processing Valorant player statistics from the VLR.gg event page for Valorant Champions 2026. It extracts a leaderboard table from the website, transforms the raw values into clean, analysis-ready data, and saves the results as Parquet files for downstream analysis and visualization.
+This project is a lightweight data pipeline for scraping and processing Valorant player statistics from VLR.gg event pages. It extracts a leaderboard table, transforms the raw values into clean, analysis-ready data, and saves the results as Parquet files for downstream analysis and visualization. You can provide a different event URL and output folder name through command-line arguments.
 
 ## Project purpose
 
@@ -64,16 +64,21 @@ After extraction, the script cleans the dataset by:
    uv sync
    ```
 
-3. Run the scraper:
+3. Run the scraper with the default event URL and output folder:
 
    ```bash
    python main.py
    ```
 
-This will:
-- scrape the VLR.gg stats table
-- save the raw output to `data/raw/raw_data.parquet`
-- clean the data and save the processed output to `data/clean/clean_data.parquet`
+By default, the scraper uses the Valorant Champions 2026 stats URL and saves files under `data/shanghai_26/`.
+
+To scrape a different event, pass its stats URL and choose a name for the output folder:
+
+```bash
+python main.py --url "https://www.vlr.gg/event/stats/..." --name "game_changers"
+```
+
+The pipeline saves the raw data to `data/<name>/raw/raw_data.parquet` and the cleaned data to `data/<name>/clean/clean_data.parquet`. If `--url` or `--name` is omitted, the corresponding default is used.
 
 ## Example use case
 

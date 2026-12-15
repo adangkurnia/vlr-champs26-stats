@@ -1,4 +1,6 @@
 # VLR Champions 2026 Stats Web Scraping Project
+[![pytest](https://github.com/adangkurnia/vlr-champs26-stats/actions/workflows/pytest.yml/badge.svg)](https://github.com/adangkurnia/vlr-champs26-stats/actions/workflows/pytest.yml)
+[![Ruff lint and formatting](https://github.com/adangkurnia/vlr-champs26-stats/actions/workflows/python-format.yml/badge.svg)](https://github.com/adangkurnia/vlr-champs26-stats/actions/workflows/python-format.yml)
 
 This project is a lightweight data pipeline for scraping and processing Valorant player statistics from VLR.gg event pages. It extracts a leaderboard table, transforms the raw values into clean, analysis-ready data, and saves the results as Parquet files for downstream analysis and visualization. You can provide a different event URL and output folder name through command-line arguments.
 
